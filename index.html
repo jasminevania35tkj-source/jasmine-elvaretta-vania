@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasmine Elvaretta Vania - Siswi X-TKJ-2 SMK Telkom Malang</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f472b6',
+                            400: '#f43f5e',
+                            500: '#ec4899', // Aesthetic Sweet Pink
+                            600: '#db2777', // Vibrant Rich Pink
+                            700: '#be185d',
+                            moklet: '#ec4899', // Pink Accent
+                            accent: '#f472b6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center space-x-3 group">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-400 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-pink-500/20 group-hover:scale-105 transition-transform">
+                    TKJ
+                </span>
+                <div>
+                    <span class="font-bold text-lg tracking-tight block leading-tight text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">
+                        Jasmine Elvaretta Vania
+                    </span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        X-TKJ-2 • SMK Telkom Malang
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                <a href="#tentang" class="text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Tentang</a>
+                <a href="#pendidikan" class="text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Pendidikan</a>
+                <a href="#keahlian" class="text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Keahlian & Minat</a>
+                <a href="#portofolio" class="text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Praktikum</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggle" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline-block text-amber-400"></i>
+                </button>
+
+                <!-- CTA Button -->
+                <a href="#portofolio" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-md shadow-pink-500/25 hover:shadow-lg transition-all">
+                    <i class="fa-solid fa-laptop-code mr-2"></i> Praktikum Saya
+                </a>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobileMenuBtn" aria-label="Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-4 space-y-3">
+            <a href="#tentang" class="block py-2 text-slate-600 dark:text-slate-300 font-medium hover:text-brand-500">Tentang</a>
+            <a href="#pendidikan" class="block py-2 text-slate-600 dark:text-slate-300 font-medium hover:text-brand-500">Pendidikan</a>
+            <a href="#keahlian" class="block py-2 text-slate-600 dark:text-slate-300 font-medium hover:text-brand-500">Keahlian & Minat</a>
+            <a href="#portofolio" class="block py-2 text-slate-600 dark:text-slate-300 font-medium hover:text-brand-500">Praktikum</a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section id="hero" class="relative overflow-hidden py-16 lg:py-24">
+            <!-- Background Glows -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-pink-500/25 via-rose-300/15 to-purple-400/20 blur-3xl -z-10 rounded-full pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-100 dark:bg-pink-950/60 border border-pink-200 dark:border-pink-900 text-pink-600 dark:text-pink-300 text-xs sm:text-sm font-semibold shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+                            <span>Siswi SMK Telkom Malang • Angkatan 35</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                            Halo, Saya <br class="hidden sm:inline"><span class="bg-gradient-to-r from-pink-500 via-rose-400 to-pink-600 bg-clip-text text-transparent">Jasmine Elvaretta Vania</span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl font-normal leading-relaxed">
+                            Siswi kelas <span class="font-semibold text-slate-900 dark:text-white">X-TKJ-2 di SMK Telkom Malang</span> (Moklet), alumni <span class="font-semibold text-slate-900 dark:text-white">SMPN 1 Turen</span>. Bersemangat dalam mempelajari dunia jaringan komputer, instalasi sistem, dan teknologi informasi masa depan.
+                        </p>
+
+                        <!-- Highlights Tags -->
+                        <div class="flex flex-wrap gap-2 justify-center lg:justify-start pt-1">
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-pink-50 dark:bg-slate-800 text-pink-700 dark:text-pink-300 border border-pink-100 dark:border-slate-700">
+                                <i class="fa-solid fa-network-wired text-pink-500 mr-1.5"></i> Computer Network
+                            </span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-pink-50 dark:bg-slate-800 text-pink-700 dark:text-pink-300 border border-pink-100 dark:border-slate-700">
+                                <i class="fa-solid fa-server text-pink-500 mr-1.5"></i> Linux & Sysadmin
+                            </span>
+                            <span class="px-3 py-1 text-xs font-medium rounded-lg bg-pink-50 dark:bg-slate-800 text-pink-700 dark:text-pink-300 border border-pink-100 dark:border-slate-700">
+                                <i class="fa-solid fa-graduation-cap text-pink-500 mr-1.5"></i> SMPN 1 Turen Alumni
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                            <a href="#tentang" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-lg shadow-pink-500/25 transition-all">
+                                Jelajahi Profil Saya <i class="fa-solid fa-arrow-down ml-2 text-sm"></i>
+                            </a>
+                            <a href="#portofolio" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-bold border border-pink-300 dark:border-pink-800 text-pink-600 dark:text-pink-400 hover:bg-pink-50 dark:hover:bg-pink-950/40 transition-colors">
+                                <i class="fa-solid fa-laptop-code mr-2 text-pink-500 text-lg"></i> Lihat Praktikum
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Visual Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 sm:w-80 group">
+                            <!-- Card Border Gradient Frame -->
+                            <div class="absolute -inset-1.5 bg-gradient-to-r from-pink-500 via-rose-400 to-purple-400 rounded-3xl blur-md opacity-75 group-hover:opacity-100 transition duration-500"></div>
+                            
+                            <div class="relative bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col items-center text-center">
+                                <!-- Foto Asli Jasmine -->
+                                <div class="relative w-44 h-52 sm:w-48 sm:h-56 rounded-2xl p-1 mb-4 bg-gradient-to-tr from-pink-500 via-rose-400 to-pink-300 shadow-lg shadow-pink-500/30 group-hover:scale-105 transition-transform duration-300">
+                                    <img src="foto-saya.jpg" alt="Foto Jasmine Elvaretta Vania" class="w-full h-full object-cover rounded-xl border border-white/80 dark:border-slate-700 shadow-inner" style="object-position: center 65%;">
+                                    <span class="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-500 border-2 border-white dark:border-slate-800 rounded-full shadow" title="Aktif Belajar"></span>
+                                </div>
+
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                                    Jasmine Elvaretta Vania
+                                </h3>
+                                <p class="text-sm text-pink-600 dark:text-pink-400 font-semibold mb-3">
+                                    Siswi X-TKJ-2
+                                </p>
+                                
+                                <div class="w-full border-t border-slate-100 dark:border-slate-700 pt-3 space-y-2 text-left text-xs">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500 dark:text-slate-400">Sekolah:</span>
+                                        <span class="font-semibold text-slate-700 dark:text-slate-200">SMK Telkom Malang</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500 dark:text-slate-400">Jurusan:</span>
+                                        <span class="font-semibold text-slate-700 dark:text-slate-200">Teknik Komputer Jaringan</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500 dark:text-slate-400">Asal SMP:</span>
+                                        <span class="font-semibold text-slate-700 dark:text-slate-200">SMPN 1 Turen</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500 dark:text-slate-400">Asal SD:</span>
+                                        <span class="font-semibold text-slate-700 dark:text-slate-200">SD Negeri 2 Dampit</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500 dark:text-slate-400">Domisili:</span>
+                                        <span class="font-semibold text-slate-700 dark:text-slate-200">Dampit, Kab. Malang</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-500 dark:text-slate-400">Status:</span>
+                                        <span class="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Aktif Belajar
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Mini Social Icons -->
+                                <div class="flex items-center gap-3 mt-4 pt-3 border-t border-slate-100 dark:border-slate-700">
+                                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors" title="Instagram">
+                                        <i class="fa-brands fa-instagram text-sm"></i>
+                                    </a>
+                                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors" title="GitHub">
+                                        <i class="fa-brands fa-github text-sm"></i>
+                                    </a>
+                                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors" title="LinkedIn">
+                                        <i class="fa-brands fa-linkedin-in text-sm"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang Saya Section -->
+        <section id="tentang" class="py-16 bg-white dark:bg-slate-900/60 border-y border-slate-200/60 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-pink-600 dark:text-pink-400">Profil & Latar Belakang</h2>
+                    <p class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Tentang Diri Saya</p>
+                    <div class="w-12 h-1 bg-gradient-to-r from-pink-500 to-rose-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                    <!-- Bio Card -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                <i class="fa-solid fa-sparkles text-pink-500 mr-2.5"></i> Perjalanan & Cita-Cita
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Saya adalah siswi yang memiliki ketertarikan tinggi pada teknologi dan infrastruktur digital. Mengawali pendidikan dasar di <span class="font-semibold text-slate-800 dark:text-slate-100">SD Negeri 2 Dampit</span> lalu berlanjut ke <span class="font-semibold text-slate-800 dark:text-slate-100">SMPN 1 Turen</span>, saya kemudian memutuskan untuk memperdalam minat di bidang IT dengan melanjutkan ke sekolah teknologi impian: <span class="font-semibold text-slate-800 dark:text-slate-100">SMK Telkom Malang</span>.
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Berada di kelas <span class="font-semibold text-pink-600 dark:text-pink-400">X-TKJ-2</span> memberikan saya tantangan sekaligus kesempatan berharga untuk mempelajari bagaimana komputer saling berkomunikasi, konfigurasi perangkat jaringan, serta dasar-dasar sistem operasi dan server.
+                            </p>
+                        </div>
+
+                        <!-- Core Values -->
+                        <div class="grid grid-cols-3 gap-3 pt-6 border-t border-slate-200 dark:border-slate-700 mt-6 text-center">
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700">
+                                <i class="fa-solid fa-bullseye text-pink-500 text-lg mb-1"></i>
+                                <h4 class="text-xs font-bold">Disiplin</h4>
+                                <span class="text-[10px] text-slate-400">Budaya Moklet</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700">
+                                <i class="fa-solid fa-lightbulb text-amber-500 text-lg mb-1"></i>
+                                <h4 class="text-xs font-bold">Kreatif</h4>
+                                <span class="text-[10px] text-slate-400">Problem Solver</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700">
+                                <i class="fa-solid fa-users text-pink-400 text-lg mb-1"></i>
+                                <h4 class="text-xs font-bold">Kolaboratif</h4>
+                                <span class="text-[10px] text-slate-400">Team Player</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Info Card -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-4">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center">
+                            <i class="fa-regular fa-id-card text-pink-500 mr-2.5"></i> Data Singkat
+                        </h3>
+                        
+                        <div class="divide-y divide-slate-200 dark:divide-slate-700/70">
+                            <div class="py-3 flex justify-between items-center text-sm">
+                                <span class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-user w-5 text-slate-400"></i> Nama Lengkap:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">Jasmine Elvaretta Vania</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center text-sm">
+                                <span class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-school w-5 text-slate-400"></i> Sekolah Saat Ini:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">SMK Telkom Malang (Moklet)</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center text-sm">
+                                <span class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-chalkboard-user w-5 text-slate-400"></i> Rombel / Kelas:</span>
+                                <span class="font-semibold text-pink-600 dark:text-pink-400">X-TKJ-2</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center text-sm">
+                                <span class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-building-columns w-5 text-slate-400"></i> Asal SMP:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">SMPN 1 Turen</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center text-sm">
+                                <span class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-school-flag w-5 text-slate-400"></i> Asal SD:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">SD Negeri 2 Dampit</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center text-sm">
+                                <span class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-location-dot w-5 text-slate-400"></i> Domisili:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">Dampit, Kabupaten Malang</span>
+                            </div>
+                            <div class="py-3 flex justify-between items-center text-sm">
+                                <span class="text-slate-500 dark:text-slate-400"><i class="fa-solid fa-heart w-5 text-slate-400"></i> Hobi / Minat:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">Networking, Tech Explore, Musik</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <div class="p-3.5 rounded-xl bg-pink-50 dark:bg-pink-950/40 border border-pink-200 dark:border-pink-900/50 text-xs text-pink-800 dark:text-pink-300 flex items-start space-x-2">
+                                <i class="fa-solid fa-quote-left text-sm mt-0.5 text-pink-500"></i>
+                                <span class="italic">"The best way to predict the future is to invent it. Belajar dan terus berkembang bersama keluarga besar SMK Telkom Malang."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pendidikan Timeline -->
+        <section id="pendidikan" class="py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-pink-600 dark:text-pink-400">Jejak Langkah</h2>
+                    <p class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Riwayat Pendidikan</p>
+                    <div class="w-12 h-1 bg-gradient-to-r from-pink-500 to-rose-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="max-w-3xl mx-auto relative pl-6 sm:pl-8 border-l-2 border-pink-500/30 dark:border-pink-500/20 space-y-10">
+                    
+                    <!-- Item 1: SMK Telkom Malang -->
+                    <div class="relative group">
+                        <!-- Dot Indicator -->
+                        <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-7 h-7 rounded-full bg-pink-500 text-white flex items-center justify-center text-xs shadow-md shadow-pink-500/30 group-hover:scale-125 transition-transform">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 hover:shadow-md transition-shadow">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">SMK Telkom Malang</h3>
+                                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-pink-100 dark:bg-pink-950/70 text-pink-600 dark:text-pink-300">
+                                    Sekarang (Kelas X)
+                                </span>
+                            </div>
+                            <p class="text-sm font-semibold text-pink-600 dark:text-pink-400 mb-2">
+                                Jurusan: Teknik Komputer dan Jaringan (Kelas X-TKJ-2)
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                                Mempelajari kompetensi dasar jaringan komputer, konfigurasi perangkat switch & router, pengkabelan UTP/STP (crimping kabel straight & cross), dasar sistem operasi Linux, serta pembentukan karakter dan kedisiplinan Moklet yang unggul.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Angkatan 35</span>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">TKJ Community</span>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Karakter Moklet</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: SMPN 1 Turen -->
+                    <div class="relative group">
+                        <!-- Dot Indicator -->
+                        <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-7 h-7 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xs group-hover:scale-125 transition-transform">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 hover:shadow-md transition-shadow">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">SMP Negeri 1 Turen</h3>
+                                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                    Alumni
+                                </span>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                                Kabupaten Malang, Jawa Timur
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                                Menyelesaikan jenjang sekolah menengah pertama dengan aktif dalam kegiatan akademik dan non-akademik, membangun pondasi dasar logika, kepemimpinan, dan minat awal terhadap dunia komputer dan teknologi informasi.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Spensatu Turen</span>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Organisasi & Ekstrakurikuler</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: SD Negeri 2 Dampit -->
+                    <div class="relative group">
+                        <!-- Dot Indicator -->
+                        <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-7 h-7 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center text-xs group-hover:scale-125 transition-transform">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 hover:shadow-md transition-shadow">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">SD Negeri 2 Dampit</h3>
+                                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                    Alumni
+                                </span>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                                Dampit, Kabupaten Malang
+                            </p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                                Menempuh dan menuntaskan jenjang pendidikan dasar 6 tahun dengan penuh semangat, membangun pondasi karakter awal, kedisiplinan belajar, dan ketertarikan pada ilmu pengetahuan sebelum melangkah ke jenjang SMP.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Pendidikan Dasar</span>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Dampit • Kab. Malang</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Keahlian & Minat Section -->
+        <section id="keahlian" class="py-16 bg-white dark:bg-slate-900/60 border-y border-slate-200/60 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-pink-600 dark:text-pink-400">Kompetensi TKJ</h2>
+                    <p class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Keahlian & Minat Belajar</p>
+                    <div class="w-12 h-1 bg-gradient-to-r from-pink-500 to-rose-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Skill Card 1 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-pink-100 dark:bg-pink-950/70 text-pink-500 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Jaringan Komputer Dasar</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            Pemahaman topologi jaringan (Star, Bus, Mesh), konfigurasi IPv4, perhitungan Subnetting dasar, dan fungsi DHCP & DNS.
+                        </p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-pink-500 to-rose-400 h-full rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 2 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Hardware & Perkabelan</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            Praktik crimping kabel UTP RJ-45 (Straight & Cross), pengujian dengan LAN Tester, serta perakitan komponen PC dan troubleshooting dasar.
+                        </p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 3 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-linux"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Sistem Operasi & Virtualisasi</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            Instalasi Windows & Linux (Debian/Ubuntu) menggunakan VirtualBox, pemahaman perintah dasar CLI Linux (Bash Terminal).
+                        </p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 4 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Dasar Pemrograman & Web</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            Pengenalan algoritma pemrograman dasar, HTML5 & CSS modern untuk pembuatan web portofolio dan profil digital.
+                        </p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 5 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-950/70 text-sky-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-sim-card"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Simulasi Jaringan (Cisco PT)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            Mendesain denah dan simulasi skema jaringan LAN sederhana dengan Cisco Packet Tracer, konfigurasi IP Host & Switch.
+                        </p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-sky-500 to-blue-500 h-full rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 6 -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/70 text-purple-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Soft Skills & Kerjasama</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            Komunikasi aktif, manajemen waktu tugas sekolah, kerja sama kelompok praktikum di lab, dan ketelitian tinggi.
+                        </p>
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Praktikum & Projek Gallery -->
+        <section id="portofolio" class="py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-pink-600 dark:text-pink-400">Dokumentasi & Portofolio</h2>
+                    <p class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Praktikum di SMK Telkom</p>
+                    <div class="w-12 h-1 bg-gradient-to-r from-pink-500 to-rose-400 mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-lg transition-all group">
+                        <div class="h-48 bg-gradient-to-br from-pink-500/20 to-rose-500/30 flex items-center justify-center p-6 text-center border-b border-slate-100 dark:border-slate-700/60">
+                            <div>
+                                <i class="fa-solid fa-ethernet text-5xl text-pink-500 group-hover:scale-110 transition-transform"></i>
+                                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-2">Praktikum Jaringan</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-pink-50 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400">Lab Jaringan</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">Crimping Kabel UTP & Tester</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                Pembuatan kabel LAN standar T568A dan T568B untuk koneksi Straight-Through dan Crossover dengan hasil uji 100% pin tester menyala normal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-lg transition-all group">
+                        <div class="h-48 bg-gradient-to-br from-blue-500/20 to-indigo-500/30 flex items-center justify-center p-6 text-center border-b border-slate-100 dark:border-slate-700/60">
+                            <div>
+                                <i class="fa-solid fa-diagram-project text-5xl text-indigo-500 group-hover:scale-110 transition-transform"></i>
+                                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-2">Cisco Packet Tracer</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">Simulasi LAN</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">Desain Topologi Lab Komputer</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                Membangun skema jaringan lab komputer berisi 20 client PC terhubung ke switch dan gateway router dengan alokasi IP statis dan pengujian PING.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-sm hover:shadow-lg transition-all group">
+                        <div class="h-48 bg-gradient-to-br from-emerald-500/20 to-teal-500/30 flex items-center justify-center p-6 text-center border-b border-slate-100 dark:border-slate-700/60">
+                            <div>
+                                <i class="fa-solid fa-terminal text-5xl text-emerald-500 group-hover:scale-110 transition-transform"></i>
+                                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-2">Sistem Operasi</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">Virtual Machine</span>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-2">Instalasi Linux di VirtualBox</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                                Konfigurasi mesin virtual, alokasi RAM dan disk, instalasi OS Linux, serta pengaturan adapter jaringan bridged dan NAT.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-pink-500 to-rose-400 text-white font-bold flex items-center justify-center text-xs shadow-md shadow-pink-500/20">TKJ</span>
+                <span class="font-semibold text-slate-200">Jasmine Elvaretta Vania • X-TKJ-2 SMK Telkom Malang</span>
+            </div>
+            <p class="text-xs text-center text-slate-500">
+                Alumni SD Negeri 2 Dampit & SMPN 1 Turen • Dibuat dengan cinta & semangat belajar teknologi © 2026.
+            </p>
+            <a href="#hero" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-pink-500 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-arrow-up text-xs"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
